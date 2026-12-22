@@ -24,7 +24,7 @@
       background: linear-gradient(90deg, #dc2626, #16a34a); color: #fff; padding: 4px 12px;
       border-radius: 999px; font-weight: 800; font-size: 13px; border: 1px solid #fef08a;
     }
-    .controls { display: flex; gap: 8px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
     button {
       background: linear-gradient(180deg, #facc15, #d97706); color: #111827;
       border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700;
@@ -44,12 +44,12 @@
     .hint { font-size: 13px; color: #e2e8f0; text-align: center; }
     .overlay {
       position: absolute; inset: 0; display: none; flex-direction: column;
-      align-items: center; justify-content: center; background: rgba(9, 13, 22, 0.78);
+      align-items: center; justify-content: center; background: rgba(9, 13, 22, 0.82);
       backdrop-filter: blur(3px); border-radius: 16px; gap: 14px; text-align: center; padding: 20px;
     }
     .overlay.show { display: flex; }
-    .overlay h2 { font-size: 34px; color: #fde047; text-shadow: 0 0 18px rgba(250,204,21,0.55); }
-    .overlay p { font-size: 16px; color: #f8fafc; max-width: 560px; word-break: break-word; }
+    .overlay h2 { font-size: 32px; color: #fde047; text-shadow: 0 0 18px rgba(250,204,21,0.55); }
+    .overlay p { font-size: 16px; color: #f8fafc; max-width: 600px; word-break: break-word; }
 
     .touch-pad {
       display: none;
@@ -86,7 +86,7 @@
     @media (hover: none) and (pointer: coarse), (max-width: 820px) {
       .touch-pad { display: flex; }
       .hint { display: none; }
-      .overlay h2 { font-size: 24px; }
+      .overlay h2 { font-size: 23px; }
       .pad-btn { width: 62px; height: 62px; }
       .pad-btn.jump { width: 74px; height: 74px; }
     }
@@ -161,9 +161,10 @@
     const GRAVITY = 0.58;
     const FLOOR_Y = 468;
 
-    const LEVELS = [
+    const BASE_LEVELS = [
       {
-        name: "🎄 1-1 Desa Salju", length: 2800, pits: [[660, 790], [1620, 1770]],
+        name: "🎄 1-1 Desa Salju", length: 2850, checkpointX: 1380, speedMul: 1.0,
+        pits: [[660, 790], [1620, 1770]],
         blocks: [
           { x: 340, y: 348, w: 44, h: 44, type: "q", item: "coin" },
           { x: 384, y: 348, w: 44, h: 44, type: "brick" },
@@ -172,7 +173,6 @@
           { x: 930, y: 330, w: 176, h: 44, type: "brick" },
           { x: 1000, y: 215, w: 44, h: 44, type: "q", item: "coin" },
           { x: 1260, y: 348, w: 44, h: 44, type: "q", item: "coin" },
-          { x: 1304, y: 348, w: 44, h: 44, type: "q", item: "coin" },
           { x: 1920, y: 336, w: 176, h: 44, type: "brick" },
           { x: 2180, y: 266, w: 132, h: 44, type: "brick" }
         ],
@@ -180,17 +180,18 @@
         enemies: [
           { x: 500, minX: 460, maxX: 640 },
           { x: 1020, minX: 930, maxX: 1106 },
-          { x: 1420, minX: 1320, maxX: 1600 },
+          { x: 1480, minX: 1390, maxX: 1600 },
           { x: 2020, minX: 1900, maxX: 2350 }
         ],
         coins: [
           { x: 860, y: 420 }, { x: 910, y: 420 },
           { x: 1960, y: 292 }, { x: 2010, y: 292 }, { x: 2060, y: 292 }
         ],
-        flagX: 2630
+        flagX: 2660
       },
       {
-        name: "✨ 1-2 Tangga Cahaya", length: 3100, pits: [[520, 680], [1160, 1340], [2040, 2240]],
+        name: "✨ 1-2 Tangga Cahaya", length: 3150, checkpointX: 1580, speedMul: 1.12,
+        pits: [[520, 680], [1160, 1340], [2040, 2240]],
         blocks: [
           { x: 320, y: 340, w: 44, h: 44, type: "q", item: "mushroom" },
           { x: 760, y: 348, w: 132, h: 44, type: "brick" },
@@ -198,33 +199,31 @@
           { x: 1000, y: 165, w: 44, h: 44, type: "q", item: "coin" },
           { x: 1460, y: 348, w: 44, h: 44, type: "brick" },
           { x: 1504, y: 348, w: 44, h: 44, type: "q", item: "coin" },
-          { x: 1548, y: 348, w: 44, h: 44, type: "brick" },
           { x: 2340, y: 336, w: 132, h: 44, type: "brick" },
           { x: 2510, y: 262, w: 132, h: 44, type: "brick" }
         ],
-        pipes: [{ x: 430, h: 74 }, { x: 1680, h: 104 }, { x: 1940, h: 72 }],
+        pipes: [{ x: 430, h: 74 }, { x: 1740, h: 104 }, { x: 1940, h: 72 }],
         enemies: [
           { x: 820, minX: 760, maxX: 892 },
           { x: 990, minX: 940, maxX: 1072 },
-          { x: 1520, minX: 1410, maxX: 1660 },
-          { x: 1810, minX: 1730, maxX: 1920 },
+          { x: 1620, minX: 1540, maxX: 1720 },
+          { x: 1830, minX: 1790, maxX: 1920 },
           { x: 2400, minX: 2330, maxX: 2760 }
         ],
         coins: [
           { x: 590, y: 340 }, { x: 630, y: 320 },
-          { x: 1230, y: 330 }, { x: 1270, y: 330 },
-          { x: 2120, y: 320 }, { x: 2165, y: 320 }
+          { x: 1230, y: 330 }, { x: 2120, y: 320 }, { x: 2165, y: 320 }
         ],
-        flagX: 2920
+        flagX: 2960
       },
       {
-        name: "🎆 1-3 Pesta Tahun Baru", length: 3300, pits: [[480, 630], [1040, 1210], [1760, 1960], [2480, 2660]],
+        name: "🎆 1-3 Pesta Tahun Baru", length: 3350, checkpointX: 1660, speedMul: 1.24,
+        pits: [[480, 630], [1040, 1210], [1760, 1960], [2480, 2660]],
         blocks: [
           { x: 290, y: 345, w: 44, h: 44, type: "q", item: "mushroom" },
           { x: 720, y: 335, w: 132, h: 44, type: "brick" },
           { x: 890, y: 245, w: 132, h: 44, type: "brick" },
           { x: 1320, y: 340, w: 44, h: 44, type: "q", item: "coin" },
-          { x: 1364, y: 340, w: 44, h: 44, type: "brick" },
           { x: 1408, y: 340, w: 44, h: 44, type: "q", item: "coin" },
           { x: 2060, y: 338, w: 132, h: 44, type: "brick" },
           { x: 2260, y: 248, w: 132, h: 44, type: "brick" },
@@ -235,14 +234,104 @@
           { x: 770, minX: 720, maxX: 852 },
           { x: 940, minX: 890, maxX: 1022 },
           { x: 1380, minX: 1260, maxX: 1540 },
-          { x: 1660, minX: 1610, maxX: 1740 },
+          { x: 1680, minX: 1620, maxX: 1740 },
           { x: 2130, minX: 2060, maxX: 2192 },
           { x: 2820, minX: 2740, maxX: 3020 }
         ],
         coins: [{ x: 550, y: 340 }, { x: 1120, y: 320 }, { x: 1860, y: 310 }, { x: 2570, y: 310 }],
-        flagX: 3120
+        flagX: 3150
+      },
+      {
+        name: "❄️ 2-1 Lembah Kristal", length: 3500, checkpointX: 1750, speedMul: 1.35,
+        pits: [[460, 650], [1060, 1270], [1860, 2080], [2620, 2830]],
+        blocks: [
+          { x: 280, y: 340, w: 44, h: 44, type: "q", item: "mushroom" },
+          { x: 740, y: 320, w: 132, h: 44, type: "brick" },
+          { x: 920, y: 230, w: 132, h: 44, type: "brick" },
+          { x: 1380, y: 330, w: 88, h: 44, type: "q", item: "coin" },
+          { x: 2180, y: 320, w: 132, h: 44, type: "brick" },
+          { x: 2360, y: 230, w: 132, h: 44, type: "brick" },
+          { x: 2940, y: 320, w: 176, h: 44, type: "brick" }
+        ],
+        pipes: [{ x: 370, h: 88 }, { x: 1560, h: 110 }, { x: 2520, h: 96 }],
+        enemies: [
+          { x: 790, minX: 740, maxX: 872 },
+          { x: 960, minX: 920, maxX: 1052 },
+          { x: 1440, minX: 1350, maxX: 1540 },
+          { x: 1700, minX: 1640, maxX: 1830 },
+          { x: 2230, minX: 2180, maxX: 2312 },
+          { x: 2990, minX: 2920, maxX: 3220 }
+        ],
+        coins: [{ x: 550, y: 320 }, { x: 1160, y: 300 }, { x: 1970, y: 295 }, { x: 2720, y: 295 }],
+        flagX: 3310
+      },
+      {
+        name: "🚂 2-2 Jalur Kutub", length: 3650, checkpointX: 1820, speedMul: 1.45,
+        pits: [[440, 650], [980, 1210], [1560, 1770], [2250, 2490], [2860, 3080]],
+        blocks: [
+          { x: 260, y: 335, w: 44, h: 44, type: "q", item: "mushroom" },
+          { x: 730, y: 315, w: 132, h: 44, type: "brick" },
+          { x: 1320, y: 315, w: 132, h: 44, type: "q", item: "coin" },
+          { x: 1940, y: 310, w: 132, h: 44, type: "brick" },
+          { x: 2120, y: 220, w: 132, h: 44, type: "brick" },
+          { x: 2600, y: 310, w: 132, h: 44, type: "brick" },
+          { x: 3180, y: 310, w: 132, h: 44, type: "brick" }
+        ],
+        pipes: [{ x: 350, h: 94 }, { x: 1480, h: 108 }, { x: 2760, h: 104 }],
+        enemies: [
+          { x: 780, minX: 730, maxX: 862 },
+          { x: 1360, minX: 1300, maxX: 1460 },
+          { x: 1980, minX: 1920, maxX: 2080 },
+          { x: 2160, minX: 2120, maxX: 2252 },
+          { x: 2640, minX: 2590, maxX: 2740 },
+          { x: 3220, minX: 3160, maxX: 3420 }
+        ],
+        coins: [{ x: 540, y: 310 }, { x: 1090, y: 295 }, { x: 1660, y: 290 }, { x: 2370, y: 290 }, { x: 2970, y: 290 }],
+        flagX: 3460
+      },
+      {
+        name: "👑 2-3 Puncak 2027", length: 3800, checkpointX: 1900, speedMul: 1.58,
+        pits: [[450, 670], [1020, 1260], [1620, 1850], [2340, 2600], [2980, 3230]],
+        blocks: [
+          { x: 260, y: 330, w: 44, h: 44, type: "q", item: "mushroom" },
+          { x: 760, y: 310, w: 132, h: 44, type: "brick" },
+          { x: 1360, y: 300, w: 132, h: 44, type: "q", item: "coin" },
+          { x: 2020, y: 305, w: 132, h: 44, type: "brick" },
+          { x: 2200, y: 210, w: 132, h: 44, type: "brick" },
+          { x: 2720, y: 300, w: 132, h: 44, type: "brick" },
+          { x: 3340, y: 290, w: 132, h: 44, type: "brick" }
+        ],
+        pipes: [{ x: 350, h: 98 }, { x: 1520, h: 114 }, { x: 2880, h: 112 }],
+        enemies: [
+          { x: 800, minX: 760, maxX: 892 },
+          { x: 1400, minX: 1340, maxX: 1500 },
+          { x: 2060, minX: 2000, maxX: 2160 },
+          { x: 2240, minX: 2200, maxX: 2332 },
+          { x: 2760, minX: 2710, maxX: 2860 },
+          { x: 3380, minX: 3320, maxX: 3580 }
+        ],
+        coins: [{ x: 560, y: 300 }, { x: 1140, y: 290 }, { x: 1730, y: 285 }, { x: 2470, y: 285 }, { x: 3100, y: 285 }],
+        flagX: 3610
       }
     ];
+
+    function buildEndlessLevel(cycleIdx) {
+      const template = BASE_LEVELS[cycleIdx % BASE_LEVELS.length];
+      const worldNum = 3 + Math.floor(cycleIdx / 3);
+      const stageNum = (cycleIdx % 3) + 1;
+      const mul = 1.65 + cycleIdx * 0.12;
+      return {
+        ...template,
+        name: `🔥 ${worldNum}-${stageNum} Tantangan 2027+`,
+        speedMul: mul,
+        blocks: template.blocks.map((b) => ({ ...b })),
+        pipes: template.pipes.map((p) => ({ ...p })),
+        enemies: template.enemies.map((e) => ({ ...e })),
+        coins: template.coins.map((c) => ({ ...c }))
+      };
+    }
+
+    const activeLevels = BASE_LEVELS.map((l) => ({ ...l }));
 
     let soundOn = true, audioCtx = null;
     function beep(freq, dur = 0.1, type = "square", vol = 0.08) {
@@ -276,15 +365,8 @@
     });
 
     function bindHoldButton(el, prop) {
-      const setActive = (val) => {
-        touchState[prop] = val;
-        el.classList.toggle("active", val);
-      };
-      el.addEventListener("pointerdown", (e) => {
-        e.preventDefault();
-        try { el.setPointerCapture(e.pointerId); } catch (_) {}
-        setActive(true);
-      });
+      const setActive = (val) => { touchState[prop] = val; el.classList.toggle("active", val); };
+      el.addEventListener("pointerdown", (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) {} setActive(true); });
       el.addEventListener("pointerup", (e) => { e.preventDefault(); setActive(false); });
       el.addEventListener("pointercancel", () => setActive(false));
       el.addEventListener("touchstart", (e) => { e.preventDefault(); setActive(true); }, { passive: false });
@@ -299,9 +381,7 @@
 
     const btnFire = document.getElementById("btnFire");
     const triggerFire = (e) => {
-      e.preventDefault();
-      btnFire.classList.add("active");
-      shootFireball();
+      e.preventDefault(); btnFire.classList.add("active"); shootFireball();
       setTimeout(() => btnFire.classList.remove("active"), 130);
     };
     btnFire.addEventListener("pointerdown", triggerFire);
@@ -317,27 +397,29 @@
       r: 0.8 + Math.random() * 1.6, phase: Math.random() * Math.PI * 2
     }));
 
-    let currentLevel = 0, score = 0, coinsCount = 0, lives = 3, cameraX = 0, fireCooldown = 0;
+    let currentLevel = 0, endlessCycle = 0, score = 0, coinsCount = 0, lives = 3, cameraX = 0, fireCooldown = 0;
+    let checkpointReached = false, respawnX = 90;
     let player, blocks, pipes, enemies, coins, mushrooms, fireballs, particles, fireworks, popups, gameOver, wonFlag, invulnTimer, animTime;
 
     function loadLevel(idx, keepStats = true) {
       currentLevel = idx;
-      if (!keepStats) { score = 0; coinsCount = 0; lives = 3; }
-      const lvl = LEVELS[idx];
+      if (!keepStats) { score = 0; coinsCount = 0; lives = 3; endlessCycle = 0; }
+      const lvl = activeLevels[idx];
       cameraX = 0; fireCooldown = 0; gameOver = false; wonFlag = false; invulnTimer = 0; animTime = 0;
+      checkpointReached = false; respawnX = 90;
       overlay.classList.remove("show");
 
       player = { x: 90, y: FLOOR_Y - 48, w: 36, h: 48, vx: 0, vy: 0, onGround: false, jumpsLeft: 2, big: false, facing: 1, walkPhase: 0, _jumpHeld: false };
       blocks = lvl.blocks.map(b => ({ ...b, hitOffset: 0, used: false, alive: true }));
       pipes = lvl.pipes.map(p => ({ x: p.x, y: FLOOR_Y - p.h, w: 66, h: p.h }));
-      enemies = lvl.enemies.map(e => ({ x: e.x, y: FLOOR_Y - 36, w: 36, h: 36, vx: 1.4, minX: e.minX, maxX: e.maxX, alive: true, squash: 0 }));
+      enemies = lvl.enemies.map(e => ({ x: e.x, y: FLOOR_Y - 36, w: 36, h: 36, vx: 1.45 * (lvl.speedMul || 1), minX: e.minX, maxX: e.maxX, alive: true, squash: 0 }));
       coins = lvl.coins.map(c => ({ ...c, r: 12, taken: false }));
       mushrooms = []; fireballs = []; particles = []; fireworks = []; popups = [];
       updateHud();
     }
 
     function updateHud() {
-      levelBadge.textContent = LEVELS[currentLevel].name;
+      levelBadge.textContent = activeLevels[currentLevel].name;
       scoreEl.textContent = score; coinsEl.textContent = coinsCount; livesEl.textContent = Math.max(0, lives);
     }
 
@@ -374,7 +456,7 @@
 
     function isOverPit(x, w) {
       const mid = x + w / 2;
-      return LEVELS[currentLevel].pits.some(([a, b]) => mid > a + 12 && mid < b - 12);
+      return activeLevels[currentLevel].pits.some(([a, b]) => mid > a + 12 && mid < b - 12);
     }
 
     function rectsOverlap(a, b) {
@@ -392,10 +474,13 @@
         gameOver = true; wonFlag = false;
         ovTitle.textContent = "GAME OVER!";
         ovDesc.textContent = `Skor akhir: ${score} • Koin: ${coinsCount}`;
-        ovNextBtn.style.display = "none"; overlay.classList.add("show");
+        ovRetryBtn.textContent = "Respawn Checkpoint (3 Nyawa)";
+        ovNextBtn.textContent = "Mulai Baru dari 1-1";
+        ovNextBtn.style.display = "inline-block";
+        overlay.classList.add("show");
       } else {
-        player.x = Math.max(60, cameraX + 80); player.y = FLOOR_Y - 80;
-        player.vx = 0; player.vy = 0; invulnTimer = 85;
+        player.x = respawnX; player.y = FLOOR_Y - 90;
+        player.vx = 0; player.vy = 0; invulnTimer = 90;
       }
     }
 
@@ -406,11 +491,14 @@
       spawnFirework(cameraX + 300, 140);
       spawnFirework(cameraX + 550, 110);
       spawnFirework(cameraX + 760, 160);
-      const last = currentLevel === LEVELS.length - 1;
-      ovTitle.textContent = last ? "🎆 SELAMAT NATAL & TAHUN BARU 2027! 🎄" : "🎄 LEVEL SELESAI! ✨";
-      ovDesc.textContent = last ? `Total Skor: ${score} • Koin: ${coinsCount}` : `Bonus +500! Total Skor: ${score}`;
+      const isCampaignEnd = currentLevel === BASE_LEVELS.length - 1 && activeLevels.length === BASE_LEVELS.length;
+      ovTitle.textContent = isCampaignEnd ? "🎆 SELAMAT NATAL & TAHUN BARU 2027! 🎄" : "🎄 LEVEL SELESAI! ✨";
+      ovDesc.textContent = isCampaignEnd
+        ? `Campaign World 1–2 tamat! Skor: ${score} • Koin: ${coinsCount}. Lanjut tantangan tanpa reset?`
+        : `Bonus +500! Total Skor: ${score}`;
+      ovRetryBtn.textContent = "Ulang Level";
       ovNextBtn.style.display = "inline-block";
-      ovNextBtn.textContent = last ? "Main Lagi dari Awal" : "Level Berikutnya →";
+      ovNextBtn.textContent = isCampaignEnd ? "Lanjut Tantangan 2027+ →" : "Level Berikutnya →";
       overlay.classList.add("show");
     }
 
@@ -436,12 +524,13 @@
       }
 
       if (!gameOver) {
+        const lvl = activeLevels[currentLevel];
         const left = keys["ArrowLeft"] || keys["KeyA"] || touchState.left;
         const right = keys["ArrowRight"] || keys["KeyD"] || touchState.right;
         const jump = keys["Space"] || keys["ArrowUp"] || keys["KeyW"] || touchState.jump;
 
-        if (left) { player.vx = -4.6; player.facing = -1; }
-        else if (right) { player.vx = 4.6; player.facing = 1; }
+        if (left) { player.vx = -4.7; player.facing = -1; }
+        else if (right) { player.vx = 4.7; player.facing = 1; }
         else player.vx *= 0.8;
 
         if (Math.abs(player.vx) > 0.5 && player.onGround) player.walkPhase += 0.25;
@@ -449,13 +538,22 @@
         else player.walkPhase = 0;
 
         if (jump && !player._jumpHeld && player.jumpsLeft > 0) {
-          player.vy = -12.4; player.jumpsLeft--; player.onGround = false;
+          player.vy = -12.5; player.jumpsLeft--; player.onGround = false;
           beep(460, 0.12, "square", 0.06);
         }
         player._jumpHeld = jump;
 
         player.vy += GRAVITY; player.x += player.vx;
-        player.x = Math.max(0, Math.min(LEVELS[currentLevel].length - player.w, player.x));
+        player.x = Math.max(0, Math.min(lvl.length - player.w, player.x));
+
+        if (!checkpointReached && player.x >= lvl.checkpointX) {
+          checkpointReached = true;
+          respawnX = lvl.checkpointX;
+          score += 150;
+          updateHud();
+          addPopup(lvl.checkpointX, FLOOR_Y - 120, "CHECKPOINT!", "#4ade80");
+          beep(740, 0.18, "triangle");
+        }
 
         for (const p of pipes) {
           if (rectsOverlap(player, p)) {
@@ -550,9 +648,9 @@
           }
         }
 
-        if (player.x + player.w >= LEVELS[currentLevel].flagX) finishLevel();
+        if (player.x + player.w >= lvl.flagX) finishLevel();
 
-        const targetCam = Math.max(0, Math.min(LEVELS[currentLevel].length - canvas.width, player.x - 320));
+        const targetCam = Math.max(0, Math.min(lvl.length - canvas.width, player.x - 320));
         cameraX += (targetCam - cameraX) * 0.12;
       }
 
@@ -617,11 +715,15 @@
     }
 
     function draw() {
-      const lvl = LEVELS[currentLevel];
+      const lvl = activeLevels[currentLevel];
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const sky = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
-      sky.addColorStop(0, "#090d16"); sky.addColorStop(0.55, "#1e1b4b"); sky.addColorStop(1, "#312e81");
+      if (currentLevel >= 3) {
+        sky.addColorStop(0, "#051923"); sky.addColorStop(0.55, "#0f4c5c"); sky.addColorStop(1, "#1b4332");
+      } else {
+        sky.addColorStop(0, "#090d16"); sky.addColorStop(0.55, "#1e1b4b"); sky.addColorStop(1, "#312e81");
+      }
       ctx.fillStyle = sky; ctx.fillRect(0, 0, canvas.width, FLOOR_Y);
 
       for (const st of stars) {
@@ -641,6 +743,15 @@
       ctx.save(); ctx.translate(-cameraX, 0);
 
       for (let tx = 190; tx < lvl.length; tx += 360) drawPineTree(tx, FLOOR_Y, 0.9 + (tx % 2) * 0.15);
+
+      // Bendera Checkpoint
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(lvl.checkpointX, FLOOR_Y - 110, 5, 110);
+      ctx.fillStyle = checkpointReached ? "#22c55e" : "#facc15";
+      ctx.beginPath();
+      ctx.moveTo(lvl.checkpointX + 5, FLOOR_Y - 108);
+      ctx.lineTo(lvl.checkpointX + 42, FLOOR_Y - 92);
+      ctx.lineTo(lvl.checkpointX + 5, FLOOR_Y - 76);
+      ctx.closePath(); ctx.fill();
 
       let cursor = 0;
       for (const [a, b] of lvl.pits) {
@@ -734,21 +845,31 @@
 
     let rafId = null;
     function loop() {
-      try {
-        update();
-        draw();
-      } catch (err) {
-        showFatalError(err?.message || "Loop error");
-        return;
-      }
+      try { update(); draw(); } catch (err) { showFatalError(err?.message || "Loop error"); return; }
       rafId = requestAnimationFrame(loop);
     }
 
     resetBtn.addEventListener("click", () => loadLevel(currentLevel, true));
-    ovRetryBtn.addEventListener("click", () => loadLevel(currentLevel, true));
+    ovRetryBtn.addEventListener("click", () => {
+      if (!wonFlag && lives <= 0) {
+        lives = 3;
+        loadLevel(currentLevel, true);
+      } else {
+        loadLevel(currentLevel, true);
+      }
+    });
     ovNextBtn.addEventListener("click", () => {
-      if (currentLevel < LEVELS.length - 1) loadLevel(currentLevel + 1, true);
-      else loadLevel(0, false);
+      if (!wonFlag && lives <= 0) {
+        loadLevel(0, false);
+        return;
+      }
+      if (currentLevel < activeLevels.length - 1) {
+        loadLevel(currentLevel + 1, true);
+      } else {
+        const nextLvl = buildEndlessLevel(endlessCycle++);
+        activeLevels.push(nextLvl);
+        loadLevel(activeLevels.length - 1, true);
+      }
     });
     soundBtn.addEventListener("click", () => {
       soundOn = !soundOn; soundBtn.textContent = `Suara: ${soundOn ? "ON" : "OFF"}`;
