@@ -9,17 +9,17 @@
     body {
       background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 100dvh; color: #f8fafc; gap: 12px; padding: 12px;
+      min-height: 100dvh; color: #f8fafc; gap: 10px; padding: 10px;
       overscroll-behavior: none;
     }
     .hud {
       width: 1000px; max-width: 96vw; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 10px;
+      justify-content: space-between; align-items: center; gap: 8px;
       background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(250, 204, 21, 0.35);
-      padding: 10px 18px; border-radius: 14px;
+      padding: 10px 16px; border-radius: 14px;
       box-shadow: 0 0 24px rgba(239, 68, 68, 0.18);
     }
-    .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 14px; }
+    .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; }
     .badge {
       background: linear-gradient(90deg, #dc2626, #16a34a); color: #fff; padding: 4px 12px;
       border-radius: 999px; font-weight: 800; font-size: 13px; border: 1px solid #fef08a;
@@ -41,30 +41,30 @@
       box-shadow: 0 20px 60px rgba(0,0,0,0.65);
       image-rendering: pixelated;
     }
-    .hint { font-size: 13px; color: #e2e8f0; text-align: center; }
+    .hint { font-size: 12.5px; color: #e2e8f0; text-align: center; }
     .overlay {
       position: absolute; inset: 0; display: none; flex-direction: column;
-      align-items: center; justify-content: center; background: rgba(9, 13, 22, 0.82);
+      align-items: center; justify-content: center; background: rgba(9, 13, 22, 0.84);
       backdrop-filter: blur(3px); border-radius: 16px; gap: 14px; text-align: center; padding: 20px;
     }
     .overlay.show { display: flex; }
-    .overlay h2 { font-size: 32px; color: #fde047; text-shadow: 0 0 18px rgba(250,204,21,0.55); }
-    .overlay p { font-size: 16px; color: #f8fafc; max-width: 600px; word-break: break-word; }
+    .overlay h2 { font-size: 30px; color: #fde047; text-shadow: 0 0 18px rgba(250,204,21,0.55); }
+    .overlay p { font-size: 15px; color: #f8fafc; max-width: 600px; word-break: break-word; }
 
     .touch-pad {
       display: none;
       width: 1000px; max-width: 96vw;
       justify-content: space-between; align-items: center;
-      gap: 16px; margin-top: 2px;
+      gap: 10px; margin-top: 2px;
       user-select: none; -webkit-user-select: none;
       touch-action: none;
     }
-    .touch-group { display: flex; gap: 12px; align-items: center; }
+    .touch-group { display: flex; gap: 10px; align-items: center; }
     .pad-btn {
-      width: 66px; height: 66px; border-radius: 18px;
+      width: 58px; height: 58px; border-radius: 16px;
       background: rgba(15, 23, 42, 0.92);
       border: 2px solid rgba(250, 204, 21, 0.65);
-      color: #fef08a; font-size: 24px; font-weight: 900;
+      color: #fef08a; font-size: 22px; font-weight: 900;
       box-shadow: 0 5px 0 rgba(9, 13, 22, 0.95);
       display: flex; align-items: center; justify-content: center;
       touch-action: none; -webkit-touch-callout: none;
@@ -74,28 +74,31 @@
       background: rgba(220, 38, 38, 0.92);
       color: #fff;
     }
+    .pad-btn.down {
+      background: rgba(20, 83, 45, 0.92);
+      border-color: #4ade80; color: #fff;
+      font-size: 18px;
+    }
     .pad-btn.jump {
-      width: 78px; height: 78px; border-radius: 999px;
+      width: 72px; height: 72px; border-radius: 999px;
       background: linear-gradient(180deg, #ef4444, #991b1b);
       color: #fff; border-color: #fde047; font-size: 22px;
     }
     .pad-btn.fire {
       background: linear-gradient(180deg, #f97316, #c2410c);
-      color: #fff; border-color: #fef08a; font-size: 24px;
+      color: #fff; border-color: #fef08a; font-size: 22px;
     }
     @media (hover: none) and (pointer: coarse), (max-width: 820px) {
       .touch-pad { display: flex; }
       .hint { display: none; }
-      .overlay h2 { font-size: 23px; }
-      .pad-btn { width: 62px; height: 62px; }
-      .pad-btn.jump { width: 74px; height: 74px; }
+      .overlay h2 { font-size: 22px; }
     }
   </style>
 </head>
 <body>
   <div class="hud">
     <div class="stats">
-      <span class="badge" id="levelBadge">🎄 WORLD 1-1</span>
+      <span class="badge" id="levelBadge">🎄 1-1</span>
       <span><strong>Skor:</strong> <span id="score">0</span></span>
       <span><strong>Koin:</strong> <span id="coins">0</span></span>
       <span><strong>Nyawa:</strong> <span id="lives">3</span></span>
@@ -121,6 +124,7 @@
   <div class="touch-pad" id="touchPad" aria-label="Kontrol Sentuh">
     <div class="touch-group">
       <button type="button" class="pad-btn" id="btnLeft" aria-label="Kiri">◀</button>
+      <button type="button" class="pad-btn down" id="btnDown" aria-label="Masuk Pipa">▼</button>
       <button type="button" class="pad-btn" id="btnRight" aria-label="Kanan">▶</button>
     </div>
     <div class="touch-group">
@@ -130,7 +134,7 @@
   </div>
 
   <div class="hint">
-    <strong>A/D</strong> atau <strong>←/→</strong> jalan • <strong>W/↑/Space</strong> lompat • <strong>X/Shift</strong> bola api (setelah kado jamur) • <strong>R</strong> ulang
+    <strong>A/D</strong> atau <strong>←/→</strong> jalan • <strong>S/↓</strong> masuk pipa bawah tanah • <strong>W/↑/Space</strong> lompat • <strong>X/Shift</strong> bola api • <strong>R</strong> ulang
   </div>
 
   <script>
@@ -154,16 +158,15 @@
       ovNextBtn.style.display = "none";
       overlay.classList.add("show");
     }
-
     window.addEventListener("error", (e) => showFatalError(e.message || "Terjadi error script."));
     window.addEventListener("unhandledrejection", (e) => showFatalError(String(e.reason || "Promise error.")));
 
     const GRAVITY = 0.58;
     const FLOOR_Y = 468;
 
-    const BASE_LEVELS = [
+    const LEVELS = [
       {
-        name: "🎄 1-1 Desa Salju", length: 2850, checkpointX: 1380, speedMul: 1.0,
+        name: "🎄 1-1 Desa Salju", theme: "night", length: 2800, checkpointX: 1380,
         pits: [[660, 790], [1620, 1770]],
         blocks: [
           { x: 340, y: 348, w: 44, h: 44, type: "q", item: "coin" },
@@ -176,162 +179,203 @@
           { x: 1920, y: 336, w: 176, h: 44, type: "brick" },
           { x: 2180, y: 266, w: 132, h: 44, type: "brick" }
         ],
+        platforms: [],
+        firebars: [],
         pipes: [{ x: 550, h: 68 }, { x: 1150, h: 92 }, { x: 1830, h: 76 }],
         enemies: [
-          { x: 500, minX: 460, maxX: 640 },
-          { x: 1020, minX: 930, maxX: 1106 },
-          { x: 1480, minX: 1390, maxX: 1600 },
-          { x: 2020, minX: 1900, maxX: 2350 }
+          { x: 500, minX: 460, maxX: 640, type: "goomba" },
+          { x: 1020, minX: 930, maxX: 1106, type: "goomba" },
+          { x: 1480, minX: 1390, maxX: 1600, type: "goomba" },
+          { x: 2020, minX: 1900, maxX: 2350, type: "goomba" }
         ],
         coins: [
           { x: 860, y: 420 }, { x: 910, y: 420 },
           { x: 1960, y: 292 }, { x: 2010, y: 292 }, { x: 2060, y: 292 }
         ],
-        flagX: 2660
+        flagX: 2610
       },
       {
-        name: "✨ 1-2 Tangga Cahaya", length: 3150, checkpointX: 1580, speedMul: 1.12,
-        pits: [[520, 680], [1160, 1340], [2040, 2240]],
+        name: "🕳️ 1-2 Pipa Bawah Tanah", theme: "night", length: 3000, checkpointX: 1550,
+        pits: [[580, 790], [1860, 2120]],
         blocks: [
-          { x: 320, y: 340, w: 44, h: 44, type: "q", item: "mushroom" },
-          { x: 760, y: 348, w: 132, h: 44, type: "brick" },
-          { x: 940, y: 268, w: 132, h: 44, type: "brick" },
-          { x: 1000, y: 165, w: 44, h: 44, type: "q", item: "coin" },
-          { x: 1460, y: 348, w: 44, h: 44, type: "brick" },
-          { x: 1504, y: 348, w: 44, h: 44, type: "q", item: "coin" },
-          { x: 2340, y: 336, w: 132, h: 44, type: "brick" },
-          { x: 2510, y: 262, w: 132, h: 44, type: "brick" }
+          { x: 280, y: 345, w: 44, h: 44, type: "q", item: "mushroom" },
+          { x: 880, y: 330, w: 132, h: 44, type: "brick" },
+          { x: 1140, y: 260, w: 132, h: 44, type: "brick" },
+          { x: 2220, y: 325, w: 176, h: 44, type: "brick" },
+          { x: 2450, y: 250, w: 132, h: 44, type: "q", item: "coin" }
         ],
-        pipes: [{ x: 430, h: 74 }, { x: 1740, h: 104 }, { x: 1940, h: 72 }],
+        platforms: [
+          { x: 630, y: 340, w: 96, h: 18, vx: 1.8, vy: 0, minX: 610, maxX: 760, minY: 340, maxY: 340 },
+          { x: 1910, y: 350, w: 100, h: 18, vx: 0, vy: 1.7, minX: 1910, maxX: 1910, minY: 220, maxY: 390 }
+        ],
+        firebars: [],
+        pipes: [
+          { x: 420, h: 86, warpToSub: true },
+          { x: 1680, h: 88 }
+        ],
         enemies: [
-          { x: 820, minX: 760, maxX: 892 },
-          { x: 990, minX: 940, maxX: 1072 },
-          { x: 1620, minX: 1540, maxX: 1720 },
-          { x: 1830, minX: 1790, maxX: 1920 },
-          { x: 2400, minX: 2330, maxX: 2760 }
+          { x: 920, minX: 880, maxX: 1012, type: "goomba" },
+          { x: 1200, minX: 1140, maxX: 1272, type: "goomba" },
+          { x: 2280, minX: 2200, maxX: 2520, type: "hopper" }
         ],
         coins: [
-          { x: 590, y: 340 }, { x: 630, y: 320 },
-          { x: 1230, y: 330 }, { x: 2120, y: 320 }, { x: 2165, y: 320 }
+          { x: 660, y: 290 }, { x: 700, y: 290 }, { x: 1950, y: 200 }, { x: 2300, y: 280 }
         ],
-        flagX: 2960
+        flagX: 2810,
+        subArea: {
+          name: "💎 1-2 Gua Bawah Tanah",
+          length: 1550,
+          returnX: 1680,
+          pits: [[620, 760], [1040, 1180]],
+          blocks: [
+            { x: 240, y: 320, w: 132, h: 44, type: "brick" },
+            { x: 420, y: 250, w: 44, h: 44, type: "q", item: "mushroom" },
+            { x: 820, y: 310, w: 132, h: 44, type: "brick" }
+          ],
+          platforms: [
+            { x: 640, y: 330, w: 88, h: 18, vx: 1.4, vy: 0, minX: 625, maxX: 740, minY: 330, maxY: 330 }
+          ],
+          firebars: [],
+          pipes: [{ x: 1350, h: 92, exitSub: true }],
+          enemies: [
+            { x: 300, minX: 220, maxX: 540, type: "goomba" },
+            { x: 870, minX: 800, maxX: 1000, type: "goomba" }
+          ],
+          coins: [
+            { x: 270, y: 270 }, { x: 310, y: 270 }, { x: 350, y: 270 },
+            { x: 680, y: 265 }, { x: 860, y: 260 }, { x: 900, y: 260 }, { x: 1110, y: 290 }
+          ]
+        }
       },
       {
-        name: "🎆 1-3 Pesta Tahun Baru", length: 3350, checkpointX: 1660, speedMul: 1.24,
-        pits: [[480, 630], [1040, 1210], [1760, 1960], [2480, 2660]],
+        name: "✨ 1-3 Jembatan Langit", theme: "aurora", length: 3100, checkpointX: 1520,
+        pits: [[460, 780], [1040, 1380], [1820, 2240]],
         blocks: [
-          { x: 290, y: 345, w: 44, h: 44, type: "q", item: "mushroom" },
-          { x: 720, y: 335, w: 132, h: 44, type: "brick" },
-          { x: 890, y: 245, w: 132, h: 44, type: "brick" },
-          { x: 1320, y: 340, w: 44, h: 44, type: "q", item: "coin" },
-          { x: 1408, y: 340, w: 44, h: 44, type: "q", item: "coin" },
-          { x: 2060, y: 338, w: 132, h: 44, type: "brick" },
-          { x: 2260, y: 248, w: 132, h: 44, type: "brick" },
-          { x: 2760, y: 338, w: 132, h: 44, type: "brick" }
+          { x: 260, y: 340, w: 44, h: 44, type: "q", item: "mushroom" },
+          { x: 860, y: 320, w: 132, h: 44, type: "brick" },
+          { x: 1620, y: 310, w: 132, h: 44, type: "q", item: "coin" },
+          { x: 2360, y: 320, w: 176, h: 44, type: "brick" },
+          { x: 2600, y: 240, w: 132, h: 44, type: "brick" }
         ],
-        pipes: [{ x: 390, h: 78 }, { x: 1560, h: 98 }, { x: 2380, h: 86 }],
+        platforms: [
+          { x: 510, y: 360, w: 100, h: 18, vx: 2.0, vy: 0, minX: 480, maxX: 700, minY: 360, maxY: 360 },
+          { x: 1080, y: 330, w: 100, h: 18, vx: 0, vy: 2.0, minX: 1080, maxX: 1080, minY: 200, maxY: 400 },
+          { x: 1220, y: 260, w: 100, h: 18, vx: 0, vy: -1.8, minX: 1220, maxX: 1220, minY: 190, maxY: 390 },
+          { x: 1880, y: 340, w: 110, h: 18, vx: 2.4, vy: 0, minX: 1850, maxX: 2140, minY: 340, maxY: 340 }
+        ],
+        firebars: [],
+        pipes: [{ x: 350, h: 74 }, { x: 1460, h: 80 }],
         enemies: [
-          { x: 770, minX: 720, maxX: 852 },
-          { x: 940, minX: 890, maxX: 1022 },
-          { x: 1380, minX: 1260, maxX: 1540 },
-          { x: 1680, minX: 1620, maxX: 1740 },
-          { x: 2130, minX: 2060, maxX: 2192 },
-          { x: 2820, minX: 2740, maxX: 3020 }
+          { x: 910, minX: 860, maxX: 992, type: "hopper" },
+          { x: 1680, minX: 1610, maxX: 1770, type: "goomba" },
+          { x: 2420, minX: 2350, maxX: 2740, type: "hopper" }
         ],
-        coins: [{ x: 550, y: 340 }, { x: 1120, y: 320 }, { x: 1860, y: 310 }, { x: 2570, y: 310 }],
-        flagX: 3150
+        coins: [
+          { x: 560, y: 290 }, { x: 640, y: 290 }, { x: 1130, y: 180 }, { x: 1980, y: 270 }, { x: 2040, y: 270 }
+        ],
+        flagX: 2910
       },
       {
-        name: "❄️ 2-1 Lembah Kristal", length: 3500, checkpointX: 1750, speedMul: 1.35,
-        pits: [[460, 650], [1060, 1270], [1860, 2080], [2620, 2830]],
+        name: "🔥 2-1 Lorong Roda Api", theme: "lava", length: 3300, checkpointX: 1680,
+        pits: [[580, 780], [1340, 1560], [2240, 2480]],
         blocks: [
-          { x: 280, y: 340, w: 44, h: 44, type: "q", item: "mushroom" },
-          { x: 740, y: 320, w: 132, h: 44, type: "brick" },
-          { x: 920, y: 230, w: 132, h: 44, type: "brick" },
-          { x: 1380, y: 330, w: 88, h: 44, type: "q", item: "coin" },
-          { x: 2180, y: 320, w: 132, h: 44, type: "brick" },
-          { x: 2360, y: 230, w: 132, h: 44, type: "brick" },
-          { x: 2940, y: 320, w: 176, h: 44, type: "brick" }
+          { x: 260, y: 340, w: 44, h: 44, type: "q", item: "mushroom" },
+          { x: 880, y: 310, w: 176, h: 44, type: "brick" },
+          { x: 1140, y: 220, w: 132, h: 44, type: "q", item: "coin" },
+          { x: 1820, y: 310, w: 176, h: 44, type: "brick" },
+          { x: 2620, y: 300, w: 176, h: 44, type: "brick" }
         ],
-        pipes: [{ x: 370, h: 88 }, { x: 1560, h: 110 }, { x: 2520, h: 96 }],
+        platforms: [
+          { x: 620, y: 340, w: 100, h: 18, vx: 2.1, vy: 0, minX: 590, maxX: 730, minY: 340, maxY: 340 },
+          { x: 2290, y: 330, w: 100, h: 18, vx: 2.3, vy: 0, minX: 2260, maxX: 2420, minY: 330, maxY: 330 }
+        ],
+        firebars: [
+          { x: 1040, y: 310, len: 92, speed: 0.045, angle: 0 },
+          { x: 1960, y: 330, len: 105, speed: -0.05, angle: 1.5 },
+          { x: 2740, y: 310, len: 96, speed: 0.055, angle: 0.8 }
+        ],
+        pipes: [{ x: 400, h: 86 }, { x: 1620, h: 82 }],
         enemies: [
-          { x: 790, minX: 740, maxX: 872 },
-          { x: 960, minX: 920, maxX: 1052 },
-          { x: 1440, minX: 1350, maxX: 1540 },
-          { x: 1700, minX: 1640, maxX: 1830 },
-          { x: 2230, minX: 2180, maxX: 2312 },
-          { x: 2990, minX: 2920, maxX: 3220 }
+          { x: 920, minX: 880, maxX: 1056, type: "goomba" },
+          { x: 1200, minX: 1140, maxX: 1272, type: "hopper" },
+          { x: 2050, minX: 1960, maxX: 2200, type: "hopper" },
+          { x: 2880, minX: 2800, maxX: 3040, type: "goomba" }
         ],
-        coins: [{ x: 550, y: 320 }, { x: 1160, y: 300 }, { x: 1970, y: 295 }, { x: 2720, y: 295 }],
-        flagX: 3310
+        coins: [{ x: 1040, y: 200 }, { x: 1450, y: 300 }, { x: 1960, y: 210 }, { x: 2740, y: 200 }],
+        flagX: 3110
       },
       {
-        name: "🚂 2-2 Jalur Kutub", length: 3650, checkpointX: 1820, speedMul: 1.45,
-        pits: [[440, 650], [980, 1210], [1560, 1770], [2250, 2490], [2860, 3080]],
+        name: "🕳️ 2-2 Gua Kristal Dalam", theme: "aurora", length: 3400, checkpointX: 1700,
+        pits: [[560, 820], [1360, 1600], [2300, 2600]],
         blocks: [
-          { x: 260, y: 335, w: 44, h: 44, type: "q", item: "mushroom" },
-          { x: 730, y: 315, w: 132, h: 44, type: "brick" },
-          { x: 1320, y: 315, w: 132, h: 44, type: "q", item: "coin" },
-          { x: 1940, y: 310, w: 132, h: 44, type: "brick" },
-          { x: 2120, y: 220, w: 132, h: 44, type: "brick" },
-          { x: 2600, y: 310, w: 132, h: 44, type: "brick" },
-          { x: 3180, y: 310, w: 132, h: 44, type: "brick" }
+          { x: 260, y: 340, w: 44, h: 44, type: "q", item: "mushroom" },
+          { x: 940, y: 310, w: 132, h: 44, type: "brick" },
+          { x: 1860, y: 300, w: 132, h: 44, type: "brick" },
+          { x: 2740, y: 290, w: 176, h: 44, type: "brick" }
         ],
-        pipes: [{ x: 350, h: 94 }, { x: 1480, h: 108 }, { x: 2760, h: 104 }],
+        platforms: [
+          { x: 600, y: 340, w: 100, h: 18, vx: 2.3, vy: 0, minX: 575, maxX: 760, minY: 340, maxY: 340 },
+          { x: 2350, y: 340, w: 110, h: 18, vx: 0, vy: 2.1, minX: 2350, maxX: 2350, minY: 200, maxY: 390 }
+        ],
+        firebars: [
+          { x: 1020, y: 320, len: 95, speed: 0.05, angle: 0.2 },
+          { x: 2100, y: 340, len: 105, speed: -0.05, angle: 1.0 }
+        ],
+        pipes: [
+          { x: 410, h: 88, warpToSub: true },
+          { x: 1680, h: 88 }
+        ],
         enemies: [
-          { x: 780, minX: 730, maxX: 862 },
-          { x: 1360, minX: 1300, maxX: 1460 },
-          { x: 1980, minX: 1920, maxX: 2080 },
-          { x: 2160, minX: 2120, maxX: 2252 },
-          { x: 2640, minX: 2590, maxX: 2740 },
-          { x: 3220, minX: 3160, maxX: 3420 }
+          { x: 980, minX: 920, maxX: 1120, type: "hopper" },
+          { x: 1920, minX: 1840, maxX: 2080, type: "hopper" },
+          { x: 2800, minX: 2720, maxX: 3080, type: "goomba" }
         ],
-        coins: [{ x: 540, y: 310 }, { x: 1090, y: 295 }, { x: 1660, y: 290 }, { x: 2370, y: 290 }, { x: 2970, y: 290 }],
-        flagX: 3460
+        coins: [{ x: 680, y: 280 }, { x: 1480, y: 290 }, { x: 2400, y: 180 }],
+        flagX: 3210,
+        subArea: {
+          name: "❄️ 2-2 Ruang Harta Bawah Tanah",
+          length: 1650,
+          returnX: 1680,
+          pits: [[580, 740], [1080, 1240]],
+          blocks: [
+            { x: 220, y: 320, w: 132, h: 44, type: "brick" },
+            { x: 820, y: 280, w: 132, h: 44, type: "q", item: "coin" }
+          ],
+          platforms: [
+            { x: 610, y: 330, w: 92, h: 18, vx: 1.9, vy: 0, minX: 590, maxX: 700, minY: 330, maxY: 330 }
+          ],
+          firebars: [{ x: 900, y: 300, len: 88, speed: 0.05, angle: 0 }],
+          pipes: [{ x: 1440, h: 92, exitSub: true }],
+          enemies: [{ x: 850, minX: 760, maxX: 1030, type: "hopper" }],
+          coins: [
+            { x: 250, y: 270 }, { x: 290, y: 270 }, { x: 330, y: 270 },
+            { x: 650, y: 260 }, { x: 1160, y: 290 }, { x: 1200, y: 290 }, { x: 1240, y: 290 }
+          ]
+        }
       },
       {
-        name: "👑 2-3 Puncak 2027", length: 3800, checkpointX: 1900, speedMul: 1.58,
-        pits: [[450, 670], [1020, 1260], [1620, 1850], [2340, 2600], [2980, 3230]],
+        name: "👑 2-3 Kastil Boss 2027", theme: "lava", length: 2600, checkpointX: 1250,
+        pits: [[520, 720], [1340, 1520]],
         blocks: [
-          { x: 260, y: 330, w: 44, h: 44, type: "q", item: "mushroom" },
-          { x: 760, y: 310, w: 132, h: 44, type: "brick" },
-          { x: 1360, y: 300, w: 132, h: 44, type: "q", item: "coin" },
-          { x: 2020, y: 305, w: 132, h: 44, type: "brick" },
-          { x: 2200, y: 210, w: 132, h: 44, type: "brick" },
-          { x: 2720, y: 300, w: 132, h: 44, type: "brick" },
-          { x: 3340, y: 290, w: 132, h: 44, type: "brick" }
+          { x: 240, y: 340, w: 44, h: 44, type: "q", item: "mushroom" },
+          { x: 860, y: 310, w: 132, h: 44, type: "brick" },
+          { x: 1620, y: 320, w: 44, h: 44, type: "q", item: "mushroom" }
         ],
-        pipes: [{ x: 350, h: 98 }, { x: 1520, h: 114 }, { x: 2880, h: 112 }],
+        platforms: [
+          { x: 560, y: 340, w: 100, h: 18, vx: 2.2, vy: 0, minX: 530, maxX: 680, minY: 340, maxY: 340 }
+        ],
+        firebars: [
+          { x: 1080, y: 320, len: 95, speed: 0.055, angle: 0.4 }
+        ],
+        pipes: [{ x: 360, h: 80 }],
         enemies: [
-          { x: 800, minX: 760, maxX: 892 },
-          { x: 1400, minX: 1340, maxX: 1500 },
-          { x: 2060, minX: 2000, maxX: 2160 },
-          { x: 2240, minX: 2200, maxX: 2332 },
-          { x: 2760, minX: 2710, maxX: 2860 },
-          { x: 3380, minX: 3320, maxX: 3580 }
+          { x: 900, minX: 840, maxX: 1000, type: "hopper" }
         ],
-        coins: [{ x: 560, y: 300 }, { x: 1140, y: 290 }, { x: 1730, y: 285 }, { x: 2470, y: 285 }, { x: 3100, y: 285 }],
-        flagX: 3610
+        boss: { x: 2060, y: FLOOR_Y - 76, w: 68, h: 76, hp: 5, maxHp: 5, minX: 1700, maxX: 2280 },
+        coins: [{ x: 610, y: 280 }, { x: 1430, y: 290 }],
+        flagX: 2420
       }
     ];
-
-    function buildEndlessLevel(cycleIdx) {
-      const template = BASE_LEVELS[cycleIdx % BASE_LEVELS.length];
-      const worldNum = 3 + Math.floor(cycleIdx / 3);
-      const stageNum = (cycleIdx % 3) + 1;
-      const mul = 1.65 + cycleIdx * 0.12;
-      return {
-        ...template,
-        name: `🔥 ${worldNum}-${stageNum} Tantangan 2027+`,
-        speedMul: mul,
-        blocks: template.blocks.map((b) => ({ ...b })),
-        pipes: template.pipes.map((p) => ({ ...p })),
-        enemies: template.enemies.map((e) => ({ ...e })),
-        coins: template.coins.map((c) => ({ ...c }))
-      };
-    }
-
-    const activeLevels = BASE_LEVELS.map((l) => ({ ...l }));
 
     let soundOn = true, audioCtx = null;
     function beep(freq, dur = 0.1, type = "square", vol = 0.08) {
@@ -350,7 +394,7 @@
     }
 
     const keys = {};
-    const touchState = { left: false, right: false, jump: false };
+    const touchState = { left: false, right: false, down: false, jump: false };
 
     window.addEventListener("keydown", (e) => {
       keys[e.code] = true;
@@ -360,7 +404,7 @@
     });
     window.addEventListener("keyup", (e) => { keys[e.code] = false; });
     window.addEventListener("blur", () => {
-      touchState.left = false; touchState.right = false; touchState.jump = false;
+      touchState.left = false; touchState.right = false; touchState.down = false; touchState.jump = false;
       document.querySelectorAll(".pad-btn").forEach((b) => b.classList.remove("active"));
     });
 
@@ -374,8 +418,8 @@
       el.addEventListener("touchcancel", () => setActive(false));
       el.addEventListener("contextmenu", (e) => e.preventDefault());
     }
-
     bindHoldButton(document.getElementById("btnLeft"), "left");
+    bindHoldButton(document.getElementById("btnDown"), "down");
     bindHoldButton(document.getElementById("btnRight"), "right");
     bindHoldButton(document.getElementById("btnJump"), "jump");
 
@@ -388,77 +432,85 @@
     btnFire.addEventListener("touchstart", triggerFire, { passive: false });
     btnFire.addEventListener("contextmenu", (e) => e.preventDefault());
 
-    const snow = Array.from({ length: 85 }, () => ({
+    const snow = Array.from({ length: 80 }, () => ({
       x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: 1.5 + Math.random() * 2.8, vy: 0.7 + Math.random() * 1.3, vx: (Math.random() - 0.5) * 0.6
+      r: 1.5 + Math.random() * 2.6, vy: 0.7 + Math.random() * 1.2, vx: (Math.random() - 0.5) * 0.5
     }));
-    const stars = Array.from({ length: 55 }, () => ({
-      x: Math.random() * canvas.width, y: Math.random() * 260,
-      r: 0.8 + Math.random() * 1.6, phase: Math.random() * Math.PI * 2
+    const stars = Array.from({ length: 50 }, () => ({
+      x: Math.random() * canvas.width, y: Math.random() * 250,
+      r: 0.8 + Math.random() * 1.5, phase: Math.random() * Math.PI * 2
     }));
 
-    let currentLevel = 0, endlessCycle = 0, score = 0, coinsCount = 0, lives = 3, cameraX = 0, fireCooldown = 0;
-    let checkpointReached = false, respawnX = 90;
-    let player, blocks, pipes, enemies, coins, mushrooms, fireballs, particles, fireworks, popups, gameOver, wonFlag, invulnTimer, animTime;
+    let currentLevel = 0, inSubArea = false, score = 0, coinsCount = 0, lives = 3, cameraX = 0, fireCooldown = 0;
+    let checkpointReached = false, respawnX = 90, pipeCooldown = 0;
+    let activeZone, player, blocks, platforms, firebars, pipes, enemies, coins, mushrooms, fireballs, boss, particles, fireworks, popups, gameOver, wonFlag, invulnTimer, animTime;
+
+    function setupZone(zone, spawnX, keepBig = false) {
+      activeZone = zone;
+      cameraX = 0; fireCooldown = 0; pipeCooldown = 25;
+      const wasBig = keepBig && player ? player.big : false;
+      player = {
+        x: spawnX, y: FLOOR_Y - (wasBig ? 60 : 48), w: 36, h: wasBig ? 60 : 48,
+        vx: 0, vy: 0, onGround: false, jumpsLeft: 2, big: wasBig, facing: 1, walkPhase: 0, _jumpHeld: false
+      };
+      blocks = (zone.blocks || []).map(b => ({ ...b, hitOffset: 0, used: false, alive: true }));
+      platforms = (zone.platforms || []).map(p => ({ ...p }));
+      firebars = (zone.firebars || []).map(f => ({ ...f }));
+      pipes = (zone.pipes || []).map(p => ({ x: p.x, y: FLOOR_Y - p.h, w: 68, h: p.h, warpToSub: !!p.warpToSub, exitSub: !!p.exitSub }));
+      enemies = (zone.enemies || []).map(e => ({
+        x: e.x, y: FLOOR_Y - 36, w: 36, h: 36, vx: e.type === "hopper" ? 1.8 : 1.5, vy: 0,
+        minX: e.minX, maxX: e.maxX, type: e.type || "goomba", alive: true, squash: 0, hopTimer: Math.floor(Math.random() * 60)
+      }));
+      coins = (zone.coins || []).map(c => ({ ...c, r: 12, taken: false }));
+      boss = zone.boss ? { ...zone.boss, vx: 2.3, alive: true, hitFlash: 0 } : null;
+      mushrooms = []; fireballs = [];
+    }
 
     function loadLevel(idx, keepStats = true) {
-      currentLevel = idx;
-      if (!keepStats) { score = 0; coinsCount = 0; lives = 3; endlessCycle = 0; }
-      const lvl = activeLevels[idx];
-      cameraX = 0; fireCooldown = 0; gameOver = false; wonFlag = false; invulnTimer = 0; animTime = 0;
+      currentLevel = idx; inSubArea = false;
+      if (!keepStats) { score = 0; coinsCount = 0; lives = 3; }
+      gameOver = false; wonFlag = false; invulnTimer = 0; animTime = 0;
       checkpointReached = false; respawnX = 90;
+      particles = []; fireworks = []; popups = [];
       overlay.classList.remove("show");
-
-      player = { x: 90, y: FLOOR_Y - 48, w: 36, h: 48, vx: 0, vy: 0, onGround: false, jumpsLeft: 2, big: false, facing: 1, walkPhase: 0, _jumpHeld: false };
-      blocks = lvl.blocks.map(b => ({ ...b, hitOffset: 0, used: false, alive: true }));
-      pipes = lvl.pipes.map(p => ({ x: p.x, y: FLOOR_Y - p.h, w: 66, h: p.h }));
-      enemies = lvl.enemies.map(e => ({ x: e.x, y: FLOOR_Y - 36, w: 36, h: 36, vx: 1.45 * (lvl.speedMul || 1), minX: e.minX, maxX: e.maxX, alive: true, squash: 0 }));
-      coins = lvl.coins.map(c => ({ ...c, r: 12, taken: false }));
-      mushrooms = []; fireballs = []; particles = []; fireworks = []; popups = [];
+      setupZone(LEVELS[idx], 90, false);
       updateHud();
     }
 
     function updateHud() {
-      levelBadge.textContent = activeLevels[currentLevel].name;
+      levelBadge.textContent = inSubArea ? activeZone.name : LEVELS[currentLevel].name;
       scoreEl.textContent = score; coinsEl.textContent = coinsCount; livesEl.textContent = Math.max(0, lives);
     }
 
-    function addPopup(x, y, text, color = "#fef08a") { popups.push({ x, y, text, color, life: 45 }); }
-
+    function addPopup(x, y, text, color = "#fef08a") { popups.push({ x, y, text, color, life: 48 }); }
     function spawnParticles(x, y, color, count = 10) {
       for (let i = 0; i < count; i++) {
         const a = Math.random() * Math.PI * 2, sp = 1.5 + Math.random() * 4;
         particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, life: 24 + Math.random() * 14, color });
       }
     }
-
     function spawnFirework(x, y) {
       const colors = ["#fde047", "#f87171", "#4ade80", "#38bdf8", "#f472b6", "#fb923c"];
       const col = colors[Math.floor(Math.random() * colors.length)];
       for (let i = 0; i < 32; i++) {
-        const a = (Math.PI * 2 * i) / 32 + Math.random() * 0.15;
-        const sp = 2 + Math.random() * 4.5;
+        const a = (Math.PI * 2 * i) / 32 + Math.random() * 0.15, sp = 2 + Math.random() * 4.5;
         fireworks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 45 + Math.random() * 25, maxLife: 70, color: col });
       }
       beep(520 + Math.random() * 340, 0.14, "sine", 0.05);
     }
-
     function shootFireball() {
       if (!player.big || gameOver || fireCooldown > 0) return;
-      fireCooldown = 18;
+      fireCooldown = 16;
       fireballs.push({
         x: player.x + (player.facing > 0 ? player.w : -12),
-        y: player.y + player.h * 0.55,
-        r: 9, vx: player.facing * 8.5, vy: -2.5, life: 120
+        y: player.y + player.h * 0.55, r: 9, vx: player.facing * 8.6, vy: -2.4, life: 120
       });
       beep(620, 0.09, "sawtooth", 0.06);
     }
-
     function isOverPit(x, w) {
       const mid = x + w / 2;
-      return activeLevels[currentLevel].pits.some(([a, b]) => mid > a + 12 && mid < b - 12);
+      return (activeZone.pits || []).some(([a, b]) => mid > a + 12 && mid < b - 12);
     }
-
     function rectsOverlap(a, b) {
       return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
     }
@@ -474,13 +526,20 @@
         gameOver = true; wonFlag = false;
         ovTitle.textContent = "GAME OVER!";
         ovDesc.textContent = `Skor akhir: ${score} • Koin: ${coinsCount}`;
-        ovRetryBtn.textContent = "Respawn Checkpoint (3 Nyawa)";
-        ovNextBtn.textContent = "Mulai Baru dari 1-1";
+        ovRetryBtn.textContent = "Ulang Level (3 Nyawa)";
+        ovNextBtn.textContent = "Mulai dari 1-1";
         ovNextBtn.style.display = "inline-block";
         overlay.classList.add("show");
       } else {
-        player.x = respawnX; player.y = FLOOR_Y - 90;
-        player.vx = 0; player.vy = 0; invulnTimer = 90;
+        if (inSubArea) {
+          inSubArea = false;
+          setupZone(LEVELS[currentLevel], respawnX, false);
+          updateHud();
+        } else {
+          player.x = respawnX; player.y = FLOOR_Y - 90;
+          player.vx = 0; player.vy = 0;
+        }
+        invulnTimer = 90;
       }
     }
 
@@ -488,17 +547,13 @@
       if (gameOver) return;
       gameOver = true; wonFlag = true;
       score += 500; updateHud();
-      spawnFirework(cameraX + 300, 140);
-      spawnFirework(cameraX + 550, 110);
-      spawnFirework(cameraX + 760, 160);
-      const isCampaignEnd = currentLevel === BASE_LEVELS.length - 1 && activeLevels.length === BASE_LEVELS.length;
-      ovTitle.textContent = isCampaignEnd ? "🎆 SELAMAT NATAL & TAHUN BARU 2027! 🎄" : "🎄 LEVEL SELESAI! ✨";
-      ovDesc.textContent = isCampaignEnd
-        ? `Campaign World 1–2 tamat! Skor: ${score} • Koin: ${coinsCount}. Lanjut tantangan tanpa reset?`
-        : `Bonus +500! Total Skor: ${score}`;
+      spawnFirework(cameraX + 300, 140); spawnFirework(cameraX + 550, 110); spawnFirework(cameraX + 760, 160);
+      const last = currentLevel === LEVELS.length - 1;
+      ovTitle.textContent = last ? "🎆 SELAMAT NATAL & TAHUN BARU 2027! 🎄" : "🎄 LEVEL SELESAI! ✨";
+      ovDesc.textContent = last ? `Boss 2027 berhasil dikalahkan! Total Skor: ${score} • Koin: ${coinsCount}` : `Bonus +500! Total Skor: ${score}`;
       ovRetryBtn.textContent = "Ulang Level";
+      ovNextBtn.textContent = last ? "Main Lagi dari 1-1" : "Level Berikutnya →";
       ovNextBtn.style.display = "inline-block";
-      ovNextBtn.textContent = isCampaignEnd ? "Lanjut Tantangan 2027+ →" : "Level Berikutnya →";
       overlay.classList.add("show");
     }
 
@@ -506,28 +561,32 @@
       animTime++;
       if (invulnTimer > 0) invulnTimer--;
       if (fireCooldown > 0) fireCooldown--;
+      if (pipeCooldown > 0) pipeCooldown--;
 
       for (const s of snow) {
-        s.x += s.vx + Math.sin(animTime * 0.02 + s.y * 0.05) * 0.35;
-        s.y += s.vy;
+        s.x += s.vx + Math.sin(animTime * 0.02 + s.y * 0.05) * 0.35; s.y += s.vy;
         if (s.y > canvas.height) { s.y = -6; s.x = Math.random() * canvas.width; }
-        if (s.x < 0) s.x = canvas.width;
-        if (s.x > canvas.width) s.x = 0;
+        if (s.x < 0) s.x = canvas.width; if (s.x > canvas.width) s.x = 0;
       }
 
-      if (wonFlag && animTime % 28 === 0) {
-        spawnFirework(cameraX + 180 + Math.random() * 640, 80 + Math.random() * 140);
-      }
+      if (wonFlag && animTime % 28 === 0) spawnFirework(cameraX + 180 + Math.random() * 640, 80 + Math.random() * 140);
       for (let i = fireworks.length - 1; i >= 0; i--) {
         const fw = fireworks[i]; fw.vy += 0.08; fw.x += fw.vx; fw.y += fw.vy; fw.life--;
         if (fw.life <= 0) fireworks.splice(i, 1);
       }
 
       if (!gameOver) {
-        const lvl = activeLevels[currentLevel];
         const left = keys["ArrowLeft"] || keys["KeyA"] || touchState.left;
         const right = keys["ArrowRight"] || keys["KeyD"] || touchState.right;
+        const down = keys["ArrowDown"] || keys["KeyS"] || touchState.down;
         const jump = keys["Space"] || keys["ArrowUp"] || keys["KeyW"] || touchState.jump;
+
+        for (const pl of platforms) {
+          pl.x += pl.vx; pl.y += pl.vy;
+          if (pl.vx !== 0 && (pl.x <= pl.minX || pl.x >= pl.maxX)) pl.vx *= -1;
+          if (pl.vy !== 0 && (pl.y <= pl.minY || pl.y >= pl.maxY)) pl.vy *= -1;
+        }
+        for (const fb of firebars) fb.angle += fb.speed;
 
         if (left) { player.vx = -4.7; player.facing = -1; }
         else if (right) { player.vx = 4.7; player.facing = 1; }
@@ -538,27 +597,24 @@
         else player.walkPhase = 0;
 
         if (jump && !player._jumpHeld && player.jumpsLeft > 0) {
-          player.vy = -12.5; player.jumpsLeft--; player.onGround = false;
+          player.vy = -12.6; player.jumpsLeft--; player.onGround = false;
           beep(460, 0.12, "square", 0.06);
         }
         player._jumpHeld = jump;
 
         player.vy += GRAVITY; player.x += player.vx;
-        player.x = Math.max(0, Math.min(lvl.length - player.w, player.x));
+        player.x = Math.max(0, Math.min(activeZone.length - player.w, player.x));
 
-        if (!checkpointReached && player.x >= lvl.checkpointX) {
-          checkpointReached = true;
-          respawnX = lvl.checkpointX;
-          score += 150;
-          updateHud();
-          addPopup(lvl.checkpointX, FLOOR_Y - 120, "CHECKPOINT!", "#4ade80");
+        if (!inSubArea && LEVELS[currentLevel].checkpointX && !checkpointReached && player.x >= LEVELS[currentLevel].checkpointX) {
+          checkpointReached = true; respawnX = LEVELS[currentLevel].checkpointX; score += 150; updateHud();
+          addPopup(LEVELS[currentLevel].checkpointX, FLOOR_Y - 120, "CHECKPOINT!", "#4ade80");
           beep(740, 0.18, "triangle");
         }
 
         for (const p of pipes) {
           if (rectsOverlap(player, p)) {
-            if (player.vx > 0) player.x = p.x - player.w;
-            else if (player.vx < 0) player.x = p.x + p.w;
+            if (player.vx > 0 && player.y + player.h > p.y + 12) player.x = p.x - player.w;
+            else if (player.vx < 0 && player.y + player.h > p.y + 12) player.x = p.x + p.w;
           }
         }
 
@@ -590,9 +646,36 @@
           }
         }
 
+        for (const pl of platforms) {
+          if (rectsOverlap(player, pl) && player.vy >= 0 && prevBottom <= pl.y + 20) {
+            player.y = pl.y - player.h; player.vy = 0; player.onGround = true; player.jumpsLeft = 2;
+            player.x += pl.vx;
+          }
+        }
+
         for (const p of pipes) {
           if (rectsOverlap(player, p) && player.vy >= 0 && prevBottom <= p.y + 18) {
             player.y = p.y - player.h; player.vy = 0; player.onGround = true; player.jumpsLeft = 2;
+            const onCenter = player.x + player.w / 2 > p.x + 8 && player.x + player.w / 2 < p.x + p.w - 8;
+            if (onCenter && pipeCooldown <= 0) {
+              if (p.warpToSub && LEVELS[currentLevel].subArea && (down || touchState.down)) {
+                inSubArea = true;
+                beep(320, 0.25, "sawtooth");
+                setupZone(LEVELS[currentLevel].subArea, 70, true);
+                addPopup(160, 260, "MASUK BAWAH TANAH!", "#4ade80");
+                updateHud();
+                return;
+              }
+              if (p.exitSub) {
+                inSubArea = false;
+                beep(560, 0.22, "triangle");
+                const retX = LEVELS[currentLevel].subArea.returnX || 1680;
+                setupZone(LEVELS[currentLevel], retX, true);
+                addPopup(retX, FLOOR_Y - 120, "KELUAR KE PERMUKAAN!", "#fde047");
+                updateHud();
+                return;
+              }
+            }
           }
         }
 
@@ -600,6 +683,16 @@
           player.y = FLOOR_Y - player.h; player.vy = 0; player.onGround = true; player.jumpsLeft = 2;
         }
         if (player.y > canvas.height + 60) hurtPlayer();
+
+        // Tabrakan roda api (firebar)
+        for (const fb of firebars) {
+          for (let k = 1; k <= 4; k++) {
+            const dist = (fb.len / 4) * k;
+            const fx = fb.x + Math.cos(fb.angle) * dist;
+            const fy = fb.y + Math.sin(fb.angle) * dist;
+            if (Math.hypot((player.x + player.w / 2) - fx, (player.y + player.h / 2) - fy) < 22) hurtPlayer();
+          }
+        }
 
         for (const c of coins) {
           if (!c.taken && Math.hypot((player.x + player.w / 2) - c.x, (player.y + player.h / 2) - c.y) < c.r + 22) {
@@ -631,6 +724,15 @@
               spawnParticles(e.x + 18, e.y + 18, "#fb923c", 12); hit = true; break;
             }
           }
+          if (!hit && boss && boss.alive && rectsOverlap({ x: f.x - f.r, y: f.y - f.r, w: f.r * 2, h: f.r * 2 }, boss)) {
+            boss.hp--; boss.hitFlash = 14; hit = true; beep(420, 0.12, "square");
+            spawnParticles(boss.x + boss.w / 2, boss.y + boss.h / 2, "#38bdf8", 12);
+            if (boss.hp <= 0) {
+              boss.alive = false; score += 1000; updateHud();
+              addPopup(boss.x + 30, boss.y - 20, "BOSS KALAH! +1000", "#4ade80");
+              spawnFirework(boss.x + 30, boss.y - 40);
+            }
+          }
           if (hit || f.life <= 0) fireballs.splice(i, 1);
         }
 
@@ -639,6 +741,12 @@
           if (e.squash > 0) { e.squash++; if (e.squash > 18) e.alive = false; continue; }
           e.x += e.vx;
           if (e.x < e.minX || e.x > e.maxX) e.vx *= -1;
+          if (e.type === "hopper") {
+            e.hopTimer--;
+            if (e.hopTimer <= 0 && e.y + e.h >= FLOOR_Y) { e.vy = -8.8; e.hopTimer = 65; }
+            e.vy += 0.45; e.y += e.vy;
+            if (e.y + e.h >= FLOOR_Y) { e.y = FLOOR_Y - e.h; e.vy = 0; }
+          }
           if (rectsOverlap(player, e)) {
             if (player.vy > 0 && prevBottom <= e.y + 20) {
               e.squash = 1; player.vy = -9.8; score += 200; updateHud();
@@ -648,9 +756,31 @@
           }
         }
 
-        if (player.x + player.w >= lvl.flagX) finishLevel();
+        if (boss && boss.alive) {
+          if (boss.hitFlash > 0) boss.hitFlash--;
+          boss.x += boss.vx;
+          if (boss.x < boss.minX || boss.x > boss.maxX) boss.vx *= -1;
+          if (rectsOverlap(player, boss)) {
+            if (player.vy > 0 && prevBottom <= boss.y + 24) {
+              boss.hp--; boss.hitFlash = 16; player.vy = -11.5; beep(520, 0.14, "square");
+              spawnParticles(boss.x + boss.w / 2, boss.y + 10, "#fde047", 14);
+              if (boss.hp <= 0) {
+                boss.alive = false; score += 1000; updateHud();
+                addPopup(boss.x + 30, boss.y - 20, "BOSS KALAH! +1000", "#4ade80");
+                spawnFirework(boss.x + 30, boss.y - 40);
+              }
+            } else hurtPlayer();
+          }
+        }
 
-        const targetCam = Math.max(0, Math.min(lvl.length - canvas.width, player.x - 320));
+        if (!inSubArea && activeZone.flagX && player.x + player.w >= activeZone.flagX) {
+          if (boss && boss.alive) {
+            player.x = activeZone.flagX - player.w - 4;
+            addPopup(player.x, player.y - 16, "KALAHKAN BOSS DULU!", "#f87171");
+          } else finishLevel();
+        }
+
+        const targetCam = Math.max(0, Math.min(activeZone.length - canvas.width, player.x - 320));
         cameraX += (targetCam - cameraX) * 0.12;
       }
 
@@ -684,81 +814,97 @@
 
     function drawMarioSanta(p) {
       if (invulnTimer > 0 && invulnTimer % 8 >= 4) return;
-      const scale = p.big ? 1.22 : 1.0;
-      const legSwing = Math.sin(p.walkPhase) * 6;
+      const scale = p.big ? 1.22 : 1.0, legSwing = Math.sin(p.walkPhase) * 6;
       ctx.save(); ctx.translate(p.x + p.w / 2, p.y + p.h); ctx.scale(p.facing * scale, scale);
       ctx.fillStyle = "#1e293b"; ctx.fillRect(-14 + legSwing * 0.4, -8, 12, 8); ctx.fillRect(2 - legSwing * 0.4, -8, 12, 8);
       ctx.fillStyle = "#1d4ed8"; ctx.fillRect(-12, -22, 24, 15);
       ctx.fillStyle = "#facc15"; ctx.fillRect(-9, -21, 3, 3); ctx.fillRect(6, -21, 3, 3);
       ctx.fillStyle = "#dc2626"; ctx.fillRect(-13, -30, 26, 10);
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(-13, -22, 26, 3); ctx.fillRect(-17, -26, 6, 7); ctx.fillRect(11, -26, 6, 7);
+      ctx.fillStyle = "#fff"; ctx.fillRect(-13, -22, 26, 3); ctx.fillRect(-17, -26, 6, 7); ctx.fillRect(11, -26, 6, 7);
       ctx.fillStyle = "#fed7aa"; ctx.fillRect(-11, -42, 23, 13);
       ctx.fillStyle = "#0f172a"; ctx.fillRect(5, -40, 3.5, 6);
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(1, -33, 12, 4);
+      ctx.fillStyle = "#fff"; ctx.fillRect(1, -33, 12, 4);
       ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.moveTo(-13, -44); ctx.lineTo(13, -44); ctx.lineTo(-2, -59); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(-14, -47, 28, 5); ctx.beginPath(); ctx.arc(-4, -59, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillRect(-14, -47, 28, 5); ctx.beginPath(); ctx.arc(-4, -59, 4.5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
-    function drawGoombaFestive(e) {
+    function drawEnemy(e) {
       ctx.save(); ctx.translate(e.x + e.w / 2, e.y + e.h);
       if (e.squash > 0) ctx.scale(1.25, 0.25);
       const foot = Math.sin(animTime * 0.16 + e.x * 0.05) * 4;
       ctx.fillStyle = "#451a03"; ctx.fillRect(-14 + foot * 0.4, -8, 11, 8); ctx.fillRect(3 - foot * 0.4, -8, 11, 8);
-      ctx.fillStyle = "#9a3412"; ctx.beginPath(); ctx.moveTo(-18, -8); ctx.quadraticCurveTo(0, -40, 18, -8); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "#431407"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = e.type === "hopper" ? "#0284c7" : "#9a3412";
+      ctx.beginPath(); ctx.moveTo(-18, -8); ctx.quadraticCurveTo(0, -40, 18, -8); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.moveTo(-12, -28); ctx.lineTo(12, -28); ctx.lineTo(-2, -44); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(-13, -30, 26, 4); ctx.beginPath(); ctx.arc(-2, -44, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillRect(-13, -30, 26, 4); ctx.beginPath(); ctx.arc(-2, -44, 3.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#fed7aa"; ctx.fillRect(-10, -18, 20, 10);
       ctx.fillStyle = "#0f172a"; ctx.fillRect(-7, -16, 4, 6); ctx.fillRect(3, -16, 4, 6);
       ctx.restore();
     }
 
+    function drawBoss(b) {
+      ctx.save(); ctx.translate(b.x + b.w / 2, b.y + b.h);
+      ctx.fillStyle = b.hitFlash > 0 ? "#fef08a" : "#0ea5e9";
+      ctx.fillRect(-30, -56, 60, 56);
+      ctx.strokeStyle = "#0c4a6e"; ctx.lineWidth = 4; ctx.strokeRect(-30, -56, 60, 56);
+      ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.moveTo(-28, -56); ctx.lineTo(28, -56); ctx.lineTo(0, -84); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillRect(-32, -60, 64, 8);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(-16, -42, 8, 12); ctx.fillRect(8, -42, 8, 12);
+      // HP Bar
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(-36, -98, 72, 10);
+      ctx.fillStyle = "#ef4444"; ctx.fillRect(-36, -98, 72 * (b.hp / b.maxHp), 10);
+      ctx.restore();
+    }
+
     function draw() {
-      const lvl = activeLevels[currentLevel];
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
-      if (currentLevel >= 3) {
-        sky.addColorStop(0, "#051923"); sky.addColorStop(0.55, "#0f4c5c"); sky.addColorStop(1, "#1b4332");
+      if (inSubArea) {
+        ctx.fillStyle = "#020617"; ctx.fillRect(0, 0, canvas.width, FLOOR_Y);
+        ctx.fillStyle = "#1e293b";
+        for (let bx = 0; bx < canvas.width; bx += 64) {
+          ctx.fillRect(bx, 0, 62, 54);
+        }
       } else {
-        sky.addColorStop(0, "#090d16"); sky.addColorStop(0.55, "#1e1b4b"); sky.addColorStop(1, "#312e81");
-      }
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, canvas.width, FLOOR_Y);
+        const theme = LEVELS[currentLevel].theme;
+        const sky = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
+        if (theme === "aurora") {
+          sky.addColorStop(0, "#051923"); sky.addColorStop(0.55, "#0f4c5c"); sky.addColorStop(1, "#1b4332");
+        } else if (theme === "lava") {
+          sky.addColorStop(0, "#1c0a0a"); sky.addColorStop(0.6, "#450a0a"); sky.addColorStop(1, "#7f1d1d");
+        } else {
+          sky.addColorStop(0, "#090d16"); sky.addColorStop(0.55, "#1e1b4b"); sky.addColorStop(1, "#312e81");
+        }
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, canvas.width, FLOOR_Y);
 
-      for (const st of stars) {
-        ctx.fillStyle = `rgba(254, 240, 138, ${0.4 + 0.6 * Math.abs(Math.sin(animTime * 0.04 + st.phase))})`;
-        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
-      }
-
-      ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(860, 82, 34, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(874, 74, 30, 0, Math.PI * 2); ctx.fill();
-
-      ctx.fillStyle = "#1e293b";
-      for (let i = 0; i < 8; i++) {
-        const bx = ((i * 420 - cameraX * 0.25) % (canvas.width + 300) + (canvas.width + 300)) % (canvas.width + 300) - 150;
-        ctx.beginPath(); ctx.arc(bx, FLOOR_Y, 115, Math.PI, 0); ctx.fill();
+        for (const st of stars) {
+          ctx.fillStyle = `rgba(254, 240, 138, ${0.4 + 0.6 * Math.abs(Math.sin(animTime * 0.04 + st.phase))})`;
+          ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(860, 82, 34, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(874, 74, 30, 0, Math.PI * 2); ctx.fill();
       }
 
       ctx.save(); ctx.translate(-cameraX, 0);
 
-      for (let tx = 190; tx < lvl.length; tx += 360) drawPineTree(tx, FLOOR_Y, 0.9 + (tx % 2) * 0.15);
-
-      // Bendera Checkpoint
-      ctx.fillStyle = "#94a3b8"; ctx.fillRect(lvl.checkpointX, FLOOR_Y - 110, 5, 110);
-      ctx.fillStyle = checkpointReached ? "#22c55e" : "#facc15";
-      ctx.beginPath();
-      ctx.moveTo(lvl.checkpointX + 5, FLOOR_Y - 108);
-      ctx.lineTo(lvl.checkpointX + 42, FLOOR_Y - 92);
-      ctx.lineTo(lvl.checkpointX + 5, FLOOR_Y - 76);
-      ctx.closePath(); ctx.fill();
+      if (!inSubArea) {
+        for (let tx = 190; tx < activeZone.length; tx += 360) drawPineTree(tx, FLOOR_Y, 0.9 + (tx % 2) * 0.15);
+        if (LEVELS[currentLevel].checkpointX) {
+          const cx = LEVELS[currentLevel].checkpointX;
+          ctx.fillStyle = "#94a3b8"; ctx.fillRect(cx, FLOOR_Y - 110, 5, 110);
+          ctx.fillStyle = checkpointReached ? "#22c55e" : "#facc15";
+          ctx.beginPath(); ctx.moveTo(cx + 5, FLOOR_Y - 108); ctx.lineTo(cx + 42, FLOOR_Y - 92); ctx.lineTo(cx + 5, FLOOR_Y - 76); ctx.closePath(); ctx.fill();
+        }
+      }
 
       let cursor = 0;
-      for (const [a, b] of lvl.pits) {
+      for (const [a, b] of (activeZone.pits || [])) {
         if (a > cursor) drawGroundSegment(cursor, a - cursor);
         cursor = b;
       }
-      if (cursor < lvl.length) drawGroundSegment(cursor, lvl.length - cursor);
+      if (cursor < activeZone.length) drawGroundSegment(cursor, activeZone.length - cursor);
 
       for (const p of pipes) {
         const g = ctx.createLinearGradient(p.x, 0, p.x + p.w, 0);
@@ -766,7 +912,25 @@
         ctx.fillStyle = g; ctx.strokeStyle = "#052e16"; ctx.lineWidth = 3;
         ctx.fillRect(p.x + 4, p.y + 26, p.w - 8, p.h - 26); ctx.strokeRect(p.x + 4, p.y + 26, p.w - 8, p.h - 26);
         ctx.fillRect(p.x, p.y, p.w, 28); ctx.strokeRect(p.x, p.y, p.w, 28);
-        ctx.fillStyle = "#f8fafc"; ctx.fillRect(p.x - 2, p.y - 4, p.w + 4, 9);
+        if (p.warpToSub || p.exitSub) {
+          ctx.fillStyle = "#fef08a"; ctx.font = "bold 18px system-ui"; ctx.textAlign = "center";
+          ctx.fillText(p.warpToSub ? "▼" : "▲", p.x + p.w / 2, p.y - 10);
+        }
+      }
+
+      for (const pl of platforms) {
+        ctx.fillStyle = "#38bdf8"; ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
+        ctx.fillStyle = "#f8fafc"; ctx.fillRect(pl.x, pl.y, pl.w, 6);
+      }
+
+      for (const fb of firebars) {
+        ctx.fillStyle = "#475569"; ctx.beginPath(); ctx.arc(fb.x, fb.y, 12, 0, Math.PI * 2); ctx.fill();
+        for (let k = 1; k <= 4; k++) {
+          const dist = (fb.len / 4) * k;
+          const fx = fb.x + Math.cos(fb.angle) * dist, fy = fb.y + Math.sin(fb.angle) * dist;
+          ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(fx, fy, 11, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(fx, fy, 5.5, 0, Math.PI * 2); ctx.fill();
+        }
       }
 
       for (const b of blocks) {
@@ -782,9 +946,10 @@
             ctx.fillRect(b.x, y + b.h / 2 - 4, b.w, 8);
           }
         } else {
-          ctx.fillStyle = "#92400e"; ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
+          ctx.fillStyle = inSubArea ? "#334155" : "#92400e";
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
           ctx.fillRect(b.x, y, b.w, b.h); ctx.strokeRect(b.x, y, b.w, b.h);
-          ctx.fillStyle = "#f8fafc"; ctx.fillRect(b.x, y - 2, b.w, 8);
+          ctx.fillStyle = inSubArea ? "#64748b" : "#f8fafc"; ctx.fillRect(b.x, y - 2, b.w, 8);
         }
       }
 
@@ -807,13 +972,16 @@
         ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 0.5, 0, Math.PI * 2); ctx.fill();
       }
 
-      for (const e of enemies) if (e.alive) drawGoombaFestive(e);
+      for (const e of enemies) if (e.alive) drawEnemy(e);
+      if (boss && boss.alive) drawBoss(boss);
 
-      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(lvl.flagX, FLOOR_Y - 200, 7, 200);
-      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(lvl.flagX + 3.5, FLOOR_Y - 205, 11, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#dc2626"; ctx.beginPath();
-      ctx.moveTo(lvl.flagX + 7, FLOOR_Y - 196); ctx.lineTo(lvl.flagX + 64, FLOOR_Y - 172); ctx.lineTo(lvl.flagX + 7, FLOOR_Y - 148);
-      ctx.closePath(); ctx.fill();
+      if (!inSubArea && activeZone.flagX) {
+        ctx.fillStyle = "#e2e8f0"; ctx.fillRect(activeZone.flagX, FLOOR_Y - 200, 7, 200);
+        ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(activeZone.flagX + 3.5, FLOOR_Y - 205, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#dc2626"; ctx.beginPath();
+        ctx.moveTo(activeZone.flagX + 7, FLOOR_Y - 196); ctx.lineTo(activeZone.flagX + 64, FLOOR_Y - 172); ctx.lineTo(activeZone.flagX + 7, FLOOR_Y - 148);
+        ctx.closePath(); ctx.fill();
+      }
 
       drawMarioSanta(player);
 
@@ -833,14 +1001,19 @@
       ctx.globalAlpha = 1;
       ctx.restore();
 
-      ctx.fillStyle = "rgba(255,255,255,0.88)";
-      for (const s of snow) { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
+      if (!inSubArea) {
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        for (const s of snow) { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
+      }
     }
 
     function drawGroundSegment(x, w) {
-      ctx.fillStyle = "#f8fafc"; ctx.fillRect(x, FLOOR_Y, w, 14);
-      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(x, FLOOR_Y + 12, w, 5);
-      ctx.fillStyle = "#451a03"; ctx.fillRect(x, FLOOR_Y + 17, w, canvas.height - FLOOR_Y);
+      ctx.fillStyle = inSubArea ? "#334155" : "#f8fafc";
+      ctx.fillRect(x, FLOOR_Y, w, 14);
+      ctx.fillStyle = inSubArea ? "#1e293b" : "#cbd5e1";
+      ctx.fillRect(x, FLOOR_Y + 12, w, 5);
+      ctx.fillStyle = inSubArea ? "#0f172a" : "#451a03";
+      ctx.fillRect(x, FLOOR_Y + 17, w, canvas.height - FLOOR_Y);
     }
 
     let rafId = null;
@@ -851,25 +1024,13 @@
 
     resetBtn.addEventListener("click", () => loadLevel(currentLevel, true));
     ovRetryBtn.addEventListener("click", () => {
-      if (!wonFlag && lives <= 0) {
-        lives = 3;
-        loadLevel(currentLevel, true);
-      } else {
-        loadLevel(currentLevel, true);
-      }
+      if (!wonFlag && lives <= 0) lives = 3;
+      loadLevel(currentLevel, true);
     });
     ovNextBtn.addEventListener("click", () => {
-      if (!wonFlag && lives <= 0) {
-        loadLevel(0, false);
-        return;
-      }
-      if (currentLevel < activeLevels.length - 1) {
-        loadLevel(currentLevel + 1, true);
-      } else {
-        const nextLvl = buildEndlessLevel(endlessCycle++);
-        activeLevels.push(nextLvl);
-        loadLevel(activeLevels.length - 1, true);
-      }
+      if (!wonFlag && lives <= 0) loadLevel(0, false);
+      else if (currentLevel < LEVELS.length - 1) loadLevel(currentLevel + 1, true);
+      else loadLevel(0, false);
     });
     soundBtn.addEventListener("click", () => {
       soundOn = !soundOn; soundBtn.textContent = `Suara: ${soundOn ? "ON" : "OFF"}`;
